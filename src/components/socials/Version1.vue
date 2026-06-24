@@ -26,7 +26,9 @@ const click = () => {
   >
     <component :is="icon" class="w-6 h-6" />
     <div>
-      <p class="text-[0.625rem] font-light leading-3 opacity-50 tracking-normal">
+      <p
+        class="text-[0.625rem] font-light leading-3 opacity-50 tracking-normal"
+      >
         {{ up }}
       </p>
       <p class="text-lg font-extrabold leading-5 tracking-normal">{{ down }}</p>

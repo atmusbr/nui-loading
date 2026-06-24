@@ -27,7 +27,11 @@ if (import.meta.env.DEV && isBrowser()) {
   // 2) Tema real do CDN (mesmo JSON que o client entregaria). top-level await:
   //    bootstrap faz `await import()` → o mount só ocorre com o tema já pronto.
   //    Em produção este módulo sai do bundle, então não há `iife` aqui.
-  let theme = { main: "#5865f2", mainText: "#ffffff", loading: { mode: "dark", model: 2, progress: true } };
+  let theme = {
+    main: "#5865f2",
+    mainText: "#ffffff",
+    loading: { mode: "dark", model: 2, progress: true },
+  };
   try {
     const res = await fetch(THEME_URL);
     theme = await res.json();

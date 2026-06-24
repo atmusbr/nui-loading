@@ -73,7 +73,9 @@ const toggleShortcuts = () => {
           <Music class="w-5 h-5 min-w-5" />
         </button>
         <button
-          v-if="settings.shortcuts || Object.keys(settings.shortcuts).length > 0"
+          v-if="
+            settings.shortcuts || Object.keys(settings.shortcuts).length > 0
+          "
           @click="toggleShortcuts"
           :class="[
             'backdrop-blur-[0.5rem] rounded-lg py-2 px-4 flex items-center gap-2 transition-colors',

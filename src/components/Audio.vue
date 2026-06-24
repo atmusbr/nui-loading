@@ -188,7 +188,10 @@ onMounted(() => {
         <p class="text-xs">{{ player.formatTime(state.duration) }}</p>
       </div>
       <div class="flex items-center gap-4">
-        <component :is="volume > 0 ? VolumeHigh : VolumeMuted" class="size-4 min-w-4" />
+        <component
+          :is="volume > 0 ? VolumeHigh : VolumeMuted"
+          class="size-4 min-w-4"
+        />
         <Scrubber v-model="volume" :max="1" class="w-full" />
       </div>
     </div>

@@ -15,7 +15,9 @@ import Windows from "@icons/Windows.vue";
       'light' == theme.loading?.mode ? 'bg-white/10' : 'bg-from/40',
     ]"
   >
-    <div class="flex-1 grid grid-cols-[repeat(36,_minmax(0,_1fr))] auto-rows-min">
+    <div
+      class="flex-1 grid grid-cols-[repeat(36,_minmax(0,_1fr))] auto-rows-min"
+    >
       <Key top identifier="ESC">Esc</Key>
       <Key top transparent />
       <Key top identifier="F1">F1</Key>
@@ -35,7 +37,7 @@ import Windows from "@icons/Windows.vue";
       <Key top identifier="PRINTSCREEN" xsmall>Print<br />Screen</Key>
       <Key top identifier="SCROLLLOCK" small>Scroll<br />Lock</Key>
       <Key top identifier="PAUSEBREAK" small>Pause<br />Break</Key>
-      <Key identifier="&quot;">"</Key>
+      <Key identifier='"'>"</Key>
       <Key identifier="1">1</Key>
       <Key identifier="2">2</Key>
       <Key identifier="3">3</Key>

@@ -29,10 +29,12 @@ const bars =
         />
       </defs>
       <clipPath id="loading_full">
-        <use xlink:href="#loading_progress" style="overflow:visible" />
+        <use xlink:href="#loading_progress" style="overflow: visible" />
       </clipPath>
       <path
-        :class="'light' == theme.loading?.mode ? 'fill-white/10' : 'fill-from/40'"
+        :class="
+          'light' == theme.loading?.mode ? 'fill-white/10' : 'fill-from/40'
+        "
         fill-rule="evenodd"
         clip-rule="evenodd"
         :d="bars"

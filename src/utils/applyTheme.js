@@ -1,5 +1,6 @@
 import { theme } from "@stores/theme";
-import { hexToRgb, rgbToHsl, hslToRgb, darkenColor } from "@utils/useColors";
+import useColors from "@utils/useColors";
+const { hexToRgb, rgbToHsl, hslToRgb, darkenColor } = useColors;
 
 /**
  * Aplica o tema entregue pelo client (`nuiHandoverData.theme`) sobre as CSS
@@ -25,7 +26,10 @@ export async function applyTheme(themeData, config) {
       : "nui-fallback";
 
   const dig = (obj, path) =>
-    path.reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : undefined), obj);
+    path.reduce(
+      (acc, key) => (acc && acc[key] !== undefined ? acc[key] : undefined),
+      obj,
+    );
 
   for (const key in config) {
     const entry = config[key];
@@ -39,7 +43,8 @@ export async function applyTheme(themeData, config) {
       if (typeof override === "string") value = override;
     }
 
-    if (value === null || value === undefined || value === "") value = entry.default;
+    if (value === null || value === undefined || value === "")
+      value = entry.default;
 
     if (entry.variable) theme.value[entry.variable] = value;
 

@@ -23,14 +23,19 @@ const showShortcuts = ref(false);
       <div>
         <Audio v-if="settings.playlist.length > 0" />
       </div>
-      <div v-if="settings.socials.length > 0" class="relative flex items-center gap-2">
+      <div
+        v-if="settings.socials.length > 0"
+        class="relative flex items-center gap-2"
+      >
         <Transition name="fade-down">
           <div v-show="showShortcuts" class="absolute bottom-full right-0 mb-4">
             <Shortcuts />
           </div>
         </Transition>
         <div
-          v-if="settings.shortcuts || Object.keys(settings.shortcuts).length > 0"
+          v-if="
+            settings.shortcuts || Object.keys(settings.shortcuts).length > 0
+          "
           @click="showShortcuts = !showShortcuts"
           :class="[
             'rounded-lg p-3 flex items-center gap-4 transition-colors backdrop-blur-[0.5rem] cursor-pointer',
@@ -50,10 +55,14 @@ const showShortcuts = ref(false);
         >
           <Keyboard class="w-6 h-6" />
           <div>
-            <p class="text-[0.625rem] font-light leading-3 opacity-50 tracking-normal">
+            <p
+              class="text-[0.625rem] font-light leading-3 opacity-50 tracking-normal"
+            >
               Veja nossos
             </p>
-            <p class="text-lg font-extrabold leading-5 tracking-normal">Atalhos</p>
+            <p class="text-lg font-extrabold leading-5 tracking-normal"
+              >Atalhos</p
+            >
           </div>
         </div>
         <Socials
