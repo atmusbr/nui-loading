@@ -32,7 +32,7 @@ class Player {
   index;
   constructor(playlist) {
     this.playlist = playlist;
-    this.index = 0;
+    this.index = Math.floor(Math.random() * this.playlist.length);
   }
   play(target) {
     let howl;
