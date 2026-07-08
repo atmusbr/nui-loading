@@ -51,8 +51,9 @@ if (import.meta.env.DEV && isBrowser()) {
       { type: "tiktok", url: "https://tiktok.com/@exemplo" },
     ],
     playlist: [
-      { name: "On & On", artist: "Cartoon", file: "on_on.mp3" },
-      { name: "Shine", artist: "Atmus", file: "shine.mp3" },
+      { artist: "Atmus", name: "É NA ATMUS", file: "music1.mp3" },
+      { artist: "Atmus", name: "BASE NO JEITO", file: "music2.mp3" },
+      { artist: "Atmus", name: "AQUI NÃO TEM PESADELO", file: "music3.mp3" },
     ],
     shortcuts: {
       F1: "Abrir mapa",
