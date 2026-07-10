@@ -35,7 +35,7 @@ const data = computed(() => {
     case "x":
       return { up: "Siga-nos no", down: "X", icon: X };
     case "youtube":
-      return { up: "Increva-se no", down: "Youtube", icon: Youtube };
+      return { up: "Inscreva-se no", down: "Youtube", icon: Youtube };
     default:
       return null;
   }
