@@ -10,7 +10,6 @@ import ModernLayout from "@components/loading/ModernLayout.vue";
 
 const video = ref("");
 const settings = useSettingsStore();
-const loadingComplete = ref(false);
 
 // Layout da tela de loading conforme o modelo configurado no tema.
 const layout = computed(() => {
@@ -27,17 +26,10 @@ const layout = computed(() => {
 });
 
 useNuiEvent("loadProgress", (data) => {
-  if (loadingComplete.value) return;
   const fraction = Number(data.loadFraction);
   if (Number.isFinite(fraction)) {
-    // O progresso nativo termina antes do encerramento manual da loadscreen.
-    settings.progress = Math.max(0, Math.min(99, 100 * fraction));
+    settings.progress = Math.max(0, Math.min(100, 100 * fraction));
   }
-});
-
-useNuiEvent("loadingComplete", () => {
-  loadingComplete.value = true;
-  settings.progress = 100;
 });
 
 // Dados entregues pelo client antes da NUI carregar (vídeo, redes, playlist,

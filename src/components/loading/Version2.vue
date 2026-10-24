@@ -102,7 +102,7 @@ const toggleShortcuts = () => {
             'light' == theme.loading?.mode ? 'bg-white/10' : 'bg-from/40',
           ]"
         >
-          <p>{{ settings.progress >= 99 ? "Finalizando" : "Carregando" }}</p>
+          <p>Carregando</p>
           <Spinner class="w-4 h-4" />
         </div>
         <div

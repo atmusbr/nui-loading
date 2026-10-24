@@ -140,7 +140,6 @@ if (import.meta.env.DEV && isBrowser()) {
     },
     send,
     loadProgress,
-    complete: () => send("loadingComplete"),
     // Anima a barra de 0 → 100% em ~`ms` milissegundos.
     fill: (ms = 8000) => {
       const steps = 40;

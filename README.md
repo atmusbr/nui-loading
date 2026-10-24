@@ -27,11 +27,11 @@ Exemplo de configuração no tema entregue ao loading:
 ## Prévia
 
 Execute `pnpm dev` e abra `/?model=3` ou `/?model=4`.
-Use `&progress=false` para conferir sem barra. No console, `nui.model(4)` troca o layout e `nui.loadProgress(0.5)` simula 50%. `nui.complete()` confirma a conclusão em 100%.
+Use `&progress=false` para conferir sem barra. No console, `nui.model(4)` troca o layout e `nui.loadProgress(0.5)` simula 50%.
 
 ## Integração
 
-Os eventos e dados existentes permanecem: `nuiHandoverData` na inicialização e `loadProgress` com `loadFraction` entre 0 e 1. Nenhum callback Lua novo é necessário. O evento nativo é exibido até 99%; nessa etapa, o texto muda para “Finalizando”. O client envia `loadingComplete` imediatamente antes de `ShutdownLoadingScreenNui()`, liberando 100%. Isso acompanha o encerramento da tela, sem prometer que todos os resources do servidor estão prontos. É necessário atualizar também `client/core.lua` junto com o build.
+Os eventos e dados existentes permanecem: `nuiHandoverData` na inicialização e `loadProgress` com `loadFraction` entre 0 e 1. Nenhum callback Lua novo é necessário. O percentual 100% indica finalização do carregamento e não promete que a entrada no servidor já ocorreu.
 
 `pnpm build` gera a interface em `../web` quando essa pasta existe; em um checkout independente, gera `dist`. O mock é exclusivo de desenvolvimento.
 
