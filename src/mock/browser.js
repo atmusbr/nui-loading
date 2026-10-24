@@ -75,9 +75,8 @@ if (import.meta.env.DEV && isBrowser()) {
       { type: "tiktok", url: "https://tiktok.com/@exemplo" },
     ],
     playlist: [
-      { artist: "Atmus", name: "É NA ATMUS", file: "music1.mp3" },
-      { artist: "Atmus", name: "BASE NO JEITO", file: "music2.mp3" },
-      { artist: "Atmus", name: "AQUI NÃO TEM PESADELO", file: "music3.mp3" },
+      { artist: "Cartoon, Jéja (feat. Daniel Levi)", name: "On & On", file: "on_on.mp3" },
+      { artist: "Spektrem", name: "Shine", file: "shine.mp3" },
     ],
     shortcuts: {
       F1: "Abrir mapa",
