@@ -12,6 +12,7 @@
  * do FiveM (`window.invokeNative`) não ativa.
  */
 import isBrowser from "@utils/isBrowser";
+import { theme as activeTheme } from "@stores/theme";
 
 if (import.meta.env.DEV && isBrowser()) {
   const RESOURCE = "loading";
@@ -41,9 +42,32 @@ if (import.meta.env.DEV && isBrowser()) {
 
   // 3) Handover data — o que o client entrega ANTES da NUI montar. Vídeo e
   //    músicas vêm de /public (servidos em ./video e ./audio pelo dev server).
+  const params = new URLSearchParams(window.location.search);
+  const previewModel = Number(params.get("model"));
+  if ([1, 2, 3, 4].includes(previewModel)) {
+    theme.loading = { ...theme.loading, model: previewModel };
+  }
+  if (params.get("progress") === "false") {
+    theme.loading = { ...theme.loading, progress: false };
+  }
+  if (["light", "dark"].includes(params.get("mode"))) {
+    theme.loading = { ...theme.loading, mode: params.get("mode") };
+  }
+  if (params.get("grayscale") === "true") {
+    theme.main = "#e5e5e5";
+    theme.mainText = "#111111";
+    theme.scripts = {
+      ...theme.scripts,
+      loading: {
+        ...theme.scripts?.loading,
+        main: theme.main,
+        mainText: theme.mainText,
+      },
+    };
+  }
   window.nuiHandoverData = {
     video: "video.webm",
-    autoplay: true,
+    autoplay: params.get("autoplay") !== "false",
     socials: [
       { type: "discord", url: "https://discord.gg/exemplo" },
       { type: "instagram", url: "https://instagram.com/exemplo" },
@@ -63,6 +87,24 @@ if (import.meta.env.DEV && isBrowser()) {
     },
     theme,
   };
+
+  if (params.get("empty") === "true") {
+    window.nuiHandoverData.playlist = [];
+    window.nuiHandoverData.socials = [];
+    window.nuiHandoverData.shortcuts = {};
+  }
+  if (params.get("socials") === "false") window.nuiHandoverData.socials = [];
+  if (["all", "first"].includes(params.get("audioError"))) {
+    window.nuiHandoverData.playlist = window.nuiHandoverData.playlist.map(
+      (track, index) => ({
+        ...track,
+        file:
+          params.get("audioError") === "all" || index === 0
+            ? "missing-test-track.mp3"
+            : track.file,
+      }),
+    );
+  }
 
   // 3) Favicon + fundo (fallback atrás do vídeo enquanto ele não carrega).
   const applyAssets = () => {
@@ -91,6 +133,11 @@ if (import.meta.env.DEV && isBrowser()) {
     send("loadProgress", { loadFraction: Math.max(0, Math.min(1, fraction)) });
 
   window.nui = {
+    model: (model) => {
+      if ([1, 2, 3, 4].includes(model)) {
+        activeTheme.value.loading = { ...activeTheme.value.loading, model };
+      }
+    },
     send,
     loadProgress,
     // Anima a barra de 0 → 100% em ~`ms` milissegundos.
@@ -107,11 +154,13 @@ if (import.meta.env.DEV && isBrowser()) {
 
   // Dispara o progresso simulado depois que os listeners (onMounted) existem.
   const seed = () => {
-    window.nui.fill();
+    if (params.has("fraction")) loadProgress(Number(params.get("fraction")));
+    else window.nui.fill();
 
     console.log(
       [
         "%c[mock] Helpers de teste (window.nui):",
+        "  nui.model(3)                  // modelos 1 a 4; também ?model=3 na URL",
         "  nui.loadProgress(0.5)          // barra em 50%",
         "  nui.fill(8000)                 // anima 0 → 100% em 8s",
         "  nui.send('loadProgress', { loadFraction: 1 })  // evento cru",

@@ -18,6 +18,8 @@ const component = computed(() => {
     default:
       return Version1;
     case 2:
+    case 3:
+    case 4:
       return Version2;
   }
 });

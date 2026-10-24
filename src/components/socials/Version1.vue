@@ -4,7 +4,8 @@ import { theme } from "@stores/theme";
 const props = defineProps({ url: {}, up: {}, down: {}, icon: {} });
 
 const click = () => {
-  window.invokeNative("openUrl", props.url);
+  if (typeof window.invokeNative === "function")
+    window.invokeNative("openUrl", props.url);
 };
 </script>
 

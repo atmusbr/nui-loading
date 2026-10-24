@@ -39,7 +39,7 @@ const toggleShortcuts = () => {
         :key="index"
       />
     </div>
-    <div class="space-y-4">
+    <div class="mt-auto space-y-4">
       <div class="flex items-stretch gap-4 relative">
         <Transition name="fade-down">
           <div v-show="showAudio" class="absolute bottom-full mb-4">
@@ -73,9 +73,7 @@ const toggleShortcuts = () => {
           <Music class="w-5 h-5 min-w-5" />
         </button>
         <button
-          v-if="
-            settings.shortcuts || Object.keys(settings.shortcuts).length > 0
-          "
+          v-if="Object.keys(settings.shortcuts ?? {}).length > 0"
           @click="toggleShortcuts"
           :class="[
             'backdrop-blur-[0.5rem] rounded-lg py-2 px-4 flex items-center gap-2 transition-colors',
@@ -115,7 +113,11 @@ const toggleShortcuts = () => {
         >
           <div class="flex-1 bg-white/15 rounded-full h-1.5">
             <div
-              class="h-full bg-white rounded-full"
+              class="progress-fill h-full bg-white rounded-full"
+              :class="{
+                'progress-active':
+                  settings.progress > 0 && settings.progress < 100,
+              }"
               :style="{ width: settings.progress + '%' }"
             ></div>
           </div>

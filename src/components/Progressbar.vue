@@ -22,9 +22,15 @@ const bars =
     </div>
     <svg viewBox="0 0 430.3 9.6" class="w-full scale-y-75 -mt-1">
       <defs>
+        <linearGradient id="loading-shine">
+          <stop offset="0" stop-color="white" stop-opacity="0" />
+          <stop offset="0.5" stop-color="white" stop-opacity="0.18" />
+          <stop offset="1" stop-color="white" stop-opacity="0" />
+        </linearGradient>
+        <clipPath id="loading-segments"><path :d="bars" /></clipPath>
         <rect
           id="loading_progress"
-          class="h-full"
+          class="h-full progress-reveal"
           :style="{ width: settings.progress + '%' }"
         />
       </defs>
@@ -46,6 +52,22 @@ const bars =
         style="clip-path: url(#loading_full)"
         :d="bars"
       />
+      <g
+        v-if="settings.progress > 0 && settings.progress < 100"
+        clip-path="url(#loading_full)"
+        class="progress-svg-shine"
+      >
+        <g clip-path="url(#loading-segments)">
+          <rect
+            class="progress-sweep"
+            x="-80"
+            y="0"
+            width="80"
+            height="9.6"
+            fill="url(#loading-shine)"
+          />
+        </g>
+      </g>
     </svg>
   </div>
 </template>

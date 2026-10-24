@@ -6,6 +6,7 @@ import { useNuiEvent } from "@composables/useNuiEvent";
 import { applyTheme } from "@utils/applyTheme";
 import Version1 from "@components/loading/Version1.vue";
 import Version2 from "@components/loading/Version2.vue";
+import ModernLayout from "@components/loading/ModernLayout.vue";
 
 const video = ref("");
 const settings = useSettingsStore();
@@ -18,11 +19,17 @@ const layout = computed(() => {
       return Version1;
     case 2:
       return Version2;
+    case 3:
+    case 4:
+      return ModernLayout;
   }
 });
 
 useNuiEvent("loadProgress", (data) => {
-  settings.progress = 100 * data.loadFraction;
+  const fraction = Number(data.loadFraction);
+  if (Number.isFinite(fraction)) {
+    settings.progress = Math.max(0, Math.min(100, 100 * fraction));
+  }
 });
 
 // Dados entregues pelo client antes da NUI carregar (vídeo, redes, playlist,
@@ -66,7 +73,13 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="size-full flex items-center justify-center">
+  <div
+    class="loading-root size-full flex items-center justify-center"
+    :class="{
+      'is-light': theme.loading?.mode === 'light',
+      'is-grayscale': theme.grayscale,
+    }"
+  >
     <video
       :src="`./video/${video}`"
       autoplay

@@ -7,6 +7,7 @@ const props = defineProps({
   min: { default: 0 },
   max: { default: 100 },
   modelValue: {},
+  label: { default: "Volume" },
 });
 const emit = defineEmits(["update:modelValue"]);
 
@@ -20,15 +21,35 @@ const value = useVModel(props, "modelValue", emit);
 const { elementX, elementWidth } = useMouseInElement(scrubber);
 
 watch([dragging, elementX], () => {
+  if (elementWidth.value <= 0) return;
   const ratio = Math.max(0, Math.min(1, elementX.value / elementWidth.value));
-  pendingValue.value = ratio * props.max;
+  pendingValue.value = Number(props.min) + ratio * (props.max - props.min);
   if (dragging.value) value.value = pendingValue.value;
 });
+const adjust = (direction) => {
+  const step = (props.max - props.min) / 20;
+  value.value = Math.max(
+    Number(props.min),
+    Math.min(Number(props.max), Number(value.value) + direction * step),
+  );
+};
 </script>
 
 <template>
   <div
     ref="scrubber"
+    role="slider"
+    tabindex="0"
+    :aria-label="label"
+    :aria-valuemin="Number(min)"
+    :aria-valuemax="Number(max)"
+    :aria-valuenow="Number(value)"
+    @keydown.right.prevent="adjust(1)"
+    @keydown.up.prevent="adjust(1)"
+    @keydown.left.prevent="adjust(-1)"
+    @keydown.down.prevent="adjust(-1)"
+    @keydown.home.prevent="value = Number(min)"
+    @keydown.end.prevent="value = Number(max)"
     class="relative h-1.5 rounded-full cursor-pointer select-none bg-white/10"
     @mousedown="dragging = true"
   >
@@ -38,7 +59,9 @@ watch([dragging, elementX], () => {
           'relative h-full w-full rounded-full',
           theme.grayscale ? 'bg-white' : 'bg-main',
         ]"
-        :style="{ transform: `translateX(${(value / max) * 100 - 100}%)` }"
+        :style="{
+          transform: `translateX(${(max > min ? (value - min) / (max - min) : 0) * 100 - 100}%)`,
+        }"
       ></div>
     </div>
     <div
@@ -54,3 +77,10 @@ watch([dragging, elementX], () => {
     </div>
   </div>
 </template>
+
+<style scoped>
+[role="slider"]:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+</style>

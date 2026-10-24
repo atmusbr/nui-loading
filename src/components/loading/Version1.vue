@@ -24,7 +24,10 @@ const showShortcuts = ref(false);
         <Audio v-if="settings.playlist.length > 0" />
       </div>
       <div
-        v-if="settings.socials.length > 0"
+        v-if="
+          settings.socials.length > 0 ||
+          Object.keys(settings.shortcuts ?? {}).length > 0
+        "
         class="relative flex items-center gap-2"
       >
         <Transition name="fade-down">
@@ -33,9 +36,7 @@ const showShortcuts = ref(false);
           </div>
         </Transition>
         <div
-          v-if="
-            settings.shortcuts || Object.keys(settings.shortcuts).length > 0
-          "
+          v-if="Object.keys(settings.shortcuts ?? {}).length > 0"
           @click="showShortcuts = !showShortcuts"
           :class="[
             'rounded-lg p-3 flex items-center gap-4 transition-colors backdrop-blur-[0.5rem] cursor-pointer',
