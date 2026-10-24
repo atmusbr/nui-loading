@@ -15,7 +15,7 @@ const bars =
   <div class="w-full">
     <div class="flex items-end justify-between mb-2 drop-shadow-light">
       <div class="flex items-center gap-2">
-        <p>CARREGANDO</p>
+        <p>{{ settings.progress >= 99 ? "FINALIZANDO" : "CARREGANDO" }}</p>
         <Spinner class="w-5 h-5" />
       </div>
       <p>{{ Math.floor(settings.progress) }}%</p>

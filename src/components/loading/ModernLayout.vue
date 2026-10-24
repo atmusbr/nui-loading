@@ -100,7 +100,7 @@ const toggle = (name) => {
       <div class="loading-progress-label">
         <div class="loading-progress-copy">
           <span class="loading-progress-title">{{
-            progress >= 100 ? "Finalizando conexão" : "Carregando a cidade"
+            progress >= 99 ? "Finalizando conexão" : "Carregando a cidade"
           }}</span>
         </div>
         <strong>{{ Math.floor(progress) }}<small>%</small></strong>
