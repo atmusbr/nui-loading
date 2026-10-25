@@ -31,7 +31,13 @@ if (import.meta.env.DEV && isBrowser()) {
   let theme = {
     main: "#5865f2",
     mainText: "#ffffff",
-    loading: { mode: "dark", model: 2, progress: true },
+    loading: {
+      mode: "dark",
+      model: 2,
+      progress: true,
+      title: "Cidade",
+      rating: { age: 18, label: "CLASSIFICAÇÃO INDICATIVA", description: "Violência, Drogas, Conteúdo sexual" },
+    },
   };
   try {
     const res = await fetch(THEME_URL);
@@ -44,7 +50,7 @@ if (import.meta.env.DEV && isBrowser()) {
   //    músicas vêm de /public (servidos em ./video e ./audio pelo dev server).
   const params = new URLSearchParams(window.location.search);
   const previewModel = Number(params.get("model"));
-  if ([1, 2, 3, 4].includes(previewModel)) {
+  if ([1, 2, 3, 4, 5].includes(previewModel)) {
     theme.loading = { ...theme.loading, model: previewModel };
   }
   if (params.get("progress") === "false") {
@@ -133,7 +139,7 @@ if (import.meta.env.DEV && isBrowser()) {
 
   window.nui = {
     model: (model) => {
-      if ([1, 2, 3, 4].includes(model)) {
+      if ([1, 2, 3, 4, 5].includes(model)) {
         activeTheme.value.loading = { ...activeTheme.value.loading, model };
       }
     },
@@ -159,7 +165,7 @@ if (import.meta.env.DEV && isBrowser()) {
     console.log(
       [
         "%c[mock] Helpers de teste (window.nui):",
-        "  nui.model(3)                  // modelos 1 a 4; também ?model=3 na URL",
+        "  nui.model(3)                  // modelos 1 a 5; também ?model=3 na URL",
         "  nui.loadProgress(0.5)          // barra em 50%",
         "  nui.fill(8000)                 // anima 0 → 100% em 8s",
         "  nui.send('loadProgress', { loadFraction: 1 })  // evento cru",

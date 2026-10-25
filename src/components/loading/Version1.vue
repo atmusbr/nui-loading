@@ -7,6 +7,7 @@ import Shortcuts from "@components/Shortcuts.vue";
 import Progressbar from "@components/Progressbar.vue";
 import Socials from "@components/socials/index.vue";
 import Keyboard from "@icons/Keyboard.vue";
+import ContentRating from "./ContentRating.vue";
 
 const settings = useSettingsStore();
 const showShortcuts = ref(false);
@@ -14,19 +15,21 @@ const showShortcuts = ref(false);
 
 <template>
   <div
+    class="version-one"
     :class="[
       'fixed top-0 left-0 size-full flex flex-col justify-end gap-4 p-16',
       theme.loading?.progress ? 'bg-default' : 'bg-default-without-progress',
     ]"
   >
+    <ContentRating class="version-one-rating" />
     <div class="flex items-end justify-between gap-4">
       <div>
-        <Audio v-if="settings.playlist.length > 0" />
+        <Audio v-if="settings.hasMusic" />
       </div>
       <div
         v-if="
           settings.socials.length > 0 ||
-          Object.keys(settings.shortcuts ?? {}).length > 0
+          settings.hasShortcuts
         "
         class="relative flex items-center gap-2"
       >
@@ -36,7 +39,7 @@ const showShortcuts = ref(false);
           </div>
         </Transition>
         <div
-          v-if="Object.keys(settings.shortcuts ?? {}).length > 0"
+          v-if="settings.hasShortcuts"
           @click="showShortcuts = !showShortcuts"
           :class="[
             'rounded-lg p-3 flex items-center gap-4 transition-colors backdrop-blur-[0.5rem] cursor-pointer',
@@ -77,3 +80,14 @@ const showShortcuts = ref(false);
     <Progressbar v-if="theme.loading?.progress" />
   </div>
 </template>
+
+<style scoped>
+.version-one {
+}
+.version-one-rating :deep(.showcase-rating) {
+  top: var(--loading-edge);
+  right: var(--loading-edge);
+  left: auto;
+  bottom: auto;
+}
+</style>

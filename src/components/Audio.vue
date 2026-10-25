@@ -93,6 +93,7 @@ const loadTrack = (index, play = false) => {
       }
     }
     intendedPlaying = false;
+    settings.musicUnavailable = true;
     error.value =
       "Não foi possível carregar as músicas. Toque em reproduzir para tentar novamente.";
   };
@@ -215,16 +216,13 @@ onBeforeUnmount(() => {
       'light' == theme.loading?.mode ? 'bg-white/10' : 'bg-from/40',
     ]"
   >
-    <div v-if="loading" class="w-full h-full flex items-center justify-center">
-      <Spinner class="size-6" />
-    </div>
-    <div v-else class="w-full space-y-2">
+    <div class="w-full space-y-2" :aria-busy="loading">
       <p v-if="error" role="status" class="text-xs text-white/70 text-center">{{
         error
       }}</p>
       <div class="text-center">
         <h3 class="text-xs text-white/50 truncate">{{ current.artist }}</h3>
-        <p class="text-sm font-extrabold">{{ current.name }}</p>
+        <p class="text-sm font-extrabold truncate">{{ current.name }}</p>
       </div>
       <div class="flex items-center justify-center gap-6">
         <p class="text-xs">{{ player.formatTime(state.seek) }}</p>
@@ -253,7 +251,7 @@ onBeforeUnmount(() => {
           @click="toggle"
         >
           <component
-            :is="state.playing ? Pause : Play"
+            :is="loading ? Spinner : state.playing ? Pause : Play"
             class="size-4 min-w-4 max-h-4"
           />
         </button>

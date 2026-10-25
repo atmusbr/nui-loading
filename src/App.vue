@@ -6,7 +6,9 @@ import { useNuiEvent } from "@composables/useNuiEvent";
 import { applyTheme } from "@utils/applyTheme";
 import Version1 from "@components/loading/Version1.vue";
 import Version2 from "@components/loading/Version2.vue";
-import ModernLayout from "@components/loading/ModernLayout.vue";
+import Version3 from "@components/loading/Version3.vue";
+import Version4 from "@components/loading/Version4.vue";
+import Version5 from "@components/loading/Version5.vue";
 
 const video = ref("");
 const settings = useSettingsStore();
@@ -20,8 +22,11 @@ const layout = computed(() => {
     case 2:
       return Version2;
     case 3:
+      return Version3;
     case 4:
-      return ModernLayout;
+      return Version4;
+    case 5:
+      return Version5;
   }
 });
 

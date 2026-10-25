@@ -8,6 +8,7 @@ import Socials from "@components/socials/index.vue";
 import Spinner from "@icons/Spinner.vue";
 import Music from "@icons/Music.vue";
 import Keyboard from "@icons/Keyboard.vue";
+import ContentRating from "./ContentRating.vue";
 
 const settings = useSettingsStore();
 const showAudio = ref(false);
@@ -31,6 +32,7 @@ const toggleShortcuts = () => {
 
 <template>
   <div class="relative flex flex-col justify-between size-full p-16">
+    <ContentRating class="version-two-rating" />
     <div v-if="settings.socials.length > 0" class="flex items-center gap-2">
       <Socials
         v-for="(social, index) in settings.socials"
@@ -43,7 +45,7 @@ const toggleShortcuts = () => {
       <div class="flex items-stretch gap-4 relative">
         <Transition name="fade-down">
           <div v-show="showAudio" class="absolute bottom-full mb-4">
-            <Audio v-if="settings.playlist.length > 0" />
+            <Audio v-if="settings.hasMusic" />
           </div>
         </Transition>
         <Transition name="fade-down">
@@ -52,7 +54,7 @@ const toggleShortcuts = () => {
           </div>
         </Transition>
         <button
-          v-if="settings.playlist.length > 0"
+          v-if="settings.hasMusic"
           @click="toggleAudio"
           :class="[
             'backdrop-blur-[0.5rem] rounded-lg py-2 px-3 flex items-center gap-2 transition-colors',
@@ -73,7 +75,7 @@ const toggleShortcuts = () => {
           <Music class="w-5 h-5 min-w-5" />
         </button>
         <button
-          v-if="Object.keys(settings.shortcuts ?? {}).length > 0"
+          v-if="settings.hasShortcuts"
           @click="toggleShortcuts"
           :class="[
             'backdrop-blur-[0.5rem] rounded-lg py-2 px-4 flex items-center gap-2 transition-colors',
@@ -127,3 +129,11 @@ const toggleShortcuts = () => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.version-two-rating :deep(.showcase-rating) {
+  left: auto;
+  right: var(--loading-edge);
+  bottom: var(--loading-edge);
+}
+</style>

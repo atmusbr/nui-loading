@@ -11,6 +11,7 @@ import X from "@icons/X.vue";
 import Youtube from "@icons/Youtube.vue";
 
 const props = defineProps({ type: {}, url: {} });
+const socialType = computed(() => String(props.type ?? "").trim().toLowerCase().replace(/^https?:\/\//, "").split(".")[0]);
 
 const component = computed(() => {
   switch (theme.value.loading?.model) {
@@ -20,12 +21,13 @@ const component = computed(() => {
     case 2:
     case 3:
     case 4:
+    case 5:
       return Version2;
   }
 });
 
 const data = computed(() => {
-  switch (props.type) {
+  switch (socialType.value) {
     case "discord":
       return { up: "Entre em nosso", down: "Discord", icon: Discord };
     case "facebook":
@@ -35,8 +37,11 @@ const data = computed(() => {
     case "tiktok":
       return { up: "Siga-nos no", down: "Tiktok", icon: Tiktok };
     case "x":
+    case "twitter":
       return { up: "Siga-nos no", down: "X", icon: X };
     case "youtube":
+      return { up: "Inscreva-se no", down: "Youtube", icon: Youtube };
+    case "yt":
       return { up: "Inscreva-se no", down: "Youtube", icon: Youtube };
     default:
       return null;

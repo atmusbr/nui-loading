@@ -1,4 +1,5 @@
 <script setup>
+import LoadingStatus from "@components/LoadingStatus.vue";
 import { computed, ref } from "vue";
 import { theme } from "@stores/theme";
 import { useSettingsStore } from "@stores/settings";
@@ -7,19 +8,17 @@ import Shortcuts from "@components/Shortcuts.vue";
 import Socials from "@components/socials/index.vue";
 import Music from "@icons/Music.vue";
 import Keyboard from "@icons/Keyboard.vue";
+import ContentRating from "./ContentRating.vue";
 
 const settings = useSettingsStore();
 const panel = ref("");
-const model = computed(() => theme.value.loading?.model ?? 3);
 const progress = computed(() => {
   const value = Number(settings.progress);
   return Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : 0;
 });
 const hasShortcuts = computed(
-  () => Object.keys(settings.shortcuts ?? {}).length > 0,
+  () => settings.hasShortcuts,
 );
-const logoFailed = ref(false);
-const logo = computed(() => theme.value.loading?.logo);
 const toggle = (name) => {
   panel.value = panel.value === name ? "" : name;
 };
@@ -29,7 +28,7 @@ const toggle = (name) => {
   <section
     :class="[
       'modern-loading loading-shell',
-      `model-${model}`,
+      'model-3',
       {
         'is-light': theme.loading?.mode === 'light',
         'is-grayscale': theme.grayscale,
@@ -38,14 +37,7 @@ const toggle = (name) => {
     ]"
     aria-label="Carregamento do servidor"
   >
-    <div v-if="model === 4 && logo && !logoFailed" class="loading-intro">
-      <img
-        :src="logo"
-        alt="Logo do servidor"
-        class="loading-logo"
-        @error="logoFailed = true"
-      />
-    </div>
+    <ContentRating class="version-three-rating modern-highlights" />
 
     <div class="loading-tools">
       <div
@@ -62,7 +54,7 @@ const toggle = (name) => {
       </div>
       <div class="loading-actions">
         <button
-          v-if="settings.playlist.length && model === 3"
+          v-if="settings.hasMusic"
           type="button"
           class="loading-music backdrop-blur-[0.5rem]"
           :aria-expanded="panel === 'audio'"
@@ -70,9 +62,7 @@ const toggle = (name) => {
           aria-label="Música"
           @click="toggle('audio')"
         >
-          <Music class="size-5 shrink-0" /><span v-if="model !== 3"
-            >Música</span
-          >
+          <Music class="size-5 shrink-0" />
         </button>
         <button
           v-if="hasShortcuts"
@@ -88,9 +78,9 @@ const toggle = (name) => {
     </div>
 
     <div
-      v-if="settings.playlist.length"
+      v-if="settings.hasMusic"
       id="modern-audio"
-      v-show="model === 4 || panel === 'audio'"
+      v-show="panel === 'audio'"
       class="loading-audio"
     >
       <Audio />
@@ -99,9 +89,7 @@ const toggle = (name) => {
     <div v-if="theme.loading?.progress" class="loading-progress">
       <div class="loading-progress-label">
         <div class="loading-progress-copy">
-          <span class="loading-progress-title">{{
-            progress >= 100 ? "Finalizando conexão" : "Carregando a cidade"
-          }}</span>
+          <LoadingStatus />
         </div>
         <strong>{{ Math.floor(progress) }}<small>%</small></strong>
       </div>
@@ -237,6 +225,7 @@ button:focus-visible {
   right: var(--loading-edge);
 }
 .loading-shortcuts {
+  z-index: 5;
   position: absolute;
   bottom: 13rem;
   right: var(--loading-edge);
@@ -327,81 +316,8 @@ button:focus-visible {
 .model-3.without-progress .loading-shortcuts {
   bottom: 8.5rem;
 }
-.model-4 {
-  background: linear-gradient(0deg, rgb(var(--from) / 0.92), transparent 45%);
-}
-.model-4 .loading-intro {
-  display: block;
-  position: absolute;
-  top: var(--loading-edge);
-  right: var(--loading-edge);
-}
-.model-4 .loading-logo {
-  width: 8rem;
-  height: 5rem;
-}
-.model-4 .loading-tools {
-  bottom: 10rem;
-}
-.model-4 .loading-socials {
-  position: fixed;
-  top: var(--loading-edge);
-  left: var(--loading-edge);
-  max-width: calc(100% - 20rem);
-}
-.model-4 .loading-actions button {
-  padding: 0.5rem 1rem;
-  gap: 0.5rem;
-  font-size: 1rem;
-  font-weight: 300;
-  line-height: 1.5rem;
-  background: rgb(var(--from) / 0.4);
-}
-.model-4.is-light .loading-actions button {
-  background: rgb(255 255 255 / 0.1);
-}
-.model-4 .loading-actions button:hover,
-.model-4 .loading-actions button[aria-expanded="true"] {
-  background: rgb(var(--main));
-  color: rgb(var(--mainText));
-}
-.model-4.is-grayscale .loading-actions button:hover,
-.model-4.is-grayscale .loading-actions button[aria-expanded="true"] {
-  background: white;
-  color: rgb(var(--from));
-}
-.model-4 .loading-audio {
-  left: var(--loading-edge);
-  right: auto;
-  bottom: 10rem;
-}
-.model-4 .loading-shortcuts {
-  bottom: 14rem;
-}
-.model-4 .loading-progress-label {
-  font-size: 1rem;
-  align-items: center;
-}
-.model-4 .loading-progress-label strong {
-  font-size: 1rem;
-  font-weight: 300;
-}
-.model-4 .loading-progress-label small {
-  font-size: inherit;
-  margin: 0;
-  opacity: 1;
-}
-.model-4 .loading-progress-track {
-  margin-top: 1.25rem;
-  height: 0.25rem;
-}
-.model-4.without-progress .loading-audio,
-.model-4.without-progress .loading-tools {
-  bottom: var(--loading-edge);
-}
-.model-4.without-progress .loading-shortcuts {
-  bottom: 8rem;
-}
+.modern-highlights { z-index: 1; }
+.loading-tools, .loading-audio, .loading-intro { z-index: 2; }
 .is-light {
   background-color: rgb(255 255 255 / 0.06);
 }
@@ -409,5 +325,14 @@ button:focus-visible {
   .loading-progress-track > div {
     transition: none;
   }
+}
+</style>
+
+<style scoped>
+.version-three-rating :deep(.showcase-rating) {
+  top: var(--loading-edge);
+  right: var(--loading-edge);
+  left: auto;
+  bottom: auto;
 }
 </style>
